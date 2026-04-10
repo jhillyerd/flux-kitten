@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flux-kitten"
+version = "0.1.0"
+description = "Push-to-talk voice dictation kitten for the kitty terminal, powered by Deepgram"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = [
+    "deepgram-sdk>=6.0",
+    "pyaudio>=0.2.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-mock>=3.10",
+]
+
+[tool.setuptools.packages.find]
+include = ["flux_kitten*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
